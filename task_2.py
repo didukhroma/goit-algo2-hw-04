@@ -8,15 +8,24 @@ class Homework(Trie):
                 f"Illegal argument for countWordsWithSuffix: pattern = {pattern} must be a string"
             )
 
-        return sum(1 for word in self.keys() if word.endswith(pattern))
+        count = 0
+        for word in self.keys():
+            if word.endswith(pattern):
+                count += 1
+        return count
 
     def has_prefix(self, prefix) -> bool:
         if not isinstance(prefix, str):
             raise TypeError(
                 f"Illegal argument for hasPrefix: prefix = {prefix} must be a string"
             )
-
-        return len(self.keys_with_prefix(prefix)) > 0
+        # return len(self.keys_with_prefix(prefix)) > 0
+        current = self.root
+        for char in prefix:
+            if char not in current.children:
+                return False
+            current = current.children[char]
+        return True
 
 
 if __name__ == "__main__":
